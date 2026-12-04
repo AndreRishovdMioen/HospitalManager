@@ -1,7 +1,7 @@
-package Objects;
+package Modules.Objects;
 
-import AbstactClasses.Person;
-import Enums.Gender;
+import Modules.AbstactClasses.Person;
+import Modules.Enums.Gender;
 
 import java.util.List;
 

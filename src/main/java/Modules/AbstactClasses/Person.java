@@ -1,6 +1,6 @@
-package AbstactClasses;
+package Modules.AbstactClasses;
 
-import Enums.Gender;
+import Modules.Enums.Gender;
 
 public abstract class Person {
     private String firstName;

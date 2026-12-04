@@ -1,4 +1,4 @@
-package Enums;
+package Modules.Enums;
 
 public enum Gender {
     MALE,

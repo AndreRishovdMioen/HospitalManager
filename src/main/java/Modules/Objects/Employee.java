@@ -1,8 +1,8 @@
-package Objects;
+package Modules.Objects;
 
-import AbstactClasses.Person;
-import Enums.Gender;
-import Enums.OccupationType;
+import Modules.AbstactClasses.Person;
+import Modules.Enums.Gender;
+import Modules.Enums.OccupationType;
 
 public class Employee extends Person {
     private Long id;
