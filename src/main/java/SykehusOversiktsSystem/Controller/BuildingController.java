@@ -1,0 +1,47 @@
+package SykehusOversiktsSystem.Controller;
+
+import SykehusOversiktsSystem.Modules.DTO.BuildingDTO;
+import SykehusOversiktsSystem.Modules.Objects.Building;
+import SykehusOversiktsSystem.Service.BuildingService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/building")
+public class BuildingController {
+    @Autowired
+    private final BuildingService buildingService;
+
+
+    public BuildingController(BuildingService buildingService) {
+        this.buildingService = buildingService;
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Building>> getAllBuildings() {
+        return ResponseEntity.ok(buildingService.getAllBuildings());
+    }
+
+    @GetMapping("/id/{buildingId}")
+    public ResponseEntity<Building> getBuildingById(@PathVariable Long buildingId) {
+        return ResponseEntity.ok(buildingService.getBuildingById(buildingId));
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<Building> createNewBuilding(@Valid @RequestBody BuildingDTO newBuildingDTO) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(buildingService.createNewBuilding(newBuildingDTO));
+    }
+
+    @DeleteMapping("/delete/id/{buildingId}")
+    public ResponseEntity<Void> deleteBuildingById(@PathVariable Long buildingId) {
+        buildingService.deleteBuildingById(buildingId);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+}

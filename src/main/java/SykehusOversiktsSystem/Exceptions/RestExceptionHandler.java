@@ -24,7 +24,7 @@ public class RestExceptionHandler {
         );
     }
 
-    @ExceptionHandler(CreateRoomFailedException.class)
+    @ExceptionHandler(RoomCreationFailedException.class)
     public ResponseEntity<ErrorResponse> handleCreateRoomFailedException() {
         return new ResponseEntity<>(ErrorResponse
                 .builder()

@@ -1,6 +1,6 @@
 package SykehusOversiktsSystem.Service;
 
-import SykehusOversiktsSystem.Exceptions.CreateRoomFailedException;
+import SykehusOversiktsSystem.Exceptions.RoomCreationFailedException;
 import SykehusOversiktsSystem.Exceptions.RoomNotFoundException;
 import SykehusOversiktsSystem.Modules.DTO.RoomDTO;
 import SykehusOversiktsSystem.Modules.Objects.Room;
@@ -43,7 +43,7 @@ public class RoomService {
             roomRepository.saveAndFlush(newRoom);
             return newRoom;
         } catch (DataIntegrityViolationException e) {
-            throw new CreateRoomFailedException();
+            throw new RoomCreationFailedException();
         }
     }
 
