@@ -31,18 +31,18 @@ public class RoomController {
     }
 
     @GetMapping("/floor/id/{floorId}")
-    public ResponseEntity<List<Room>> getAllRoomsByFloorId(@RequestParam String floorId) {
-        return ResponseEntity.ok(roomService.getAllRoomsFromFloorId(Long.valueOf(floorId)));
+    public ResponseEntity<List<Room>> getAllRoomsByFloorId(@PathVariable Long floorId) {
+        return ResponseEntity.ok(roomService.getAllRoomsFromFloorId(floorId));
     }
 
     @GetMapping("/building/id/{buildingId}")
-    public ResponseEntity<List<Room>> getAllRoomsByBuildingId(@RequestParam String buildingId) {
-        return ResponseEntity.ok(roomService.getAllRoomsFromBuildingId(Long.valueOf(buildingId)));
+    public ResponseEntity<List<Room>> getAllRoomsByBuildingId(@PathVariable Long buildingId) {
+        return ResponseEntity.ok(roomService.getAllRoomsFromBuildingId(buildingId));
     }
 
     @GetMapping("/id/{roomId}")
-    public ResponseEntity<Room> getRoomById(@RequestParam String roomId) {
-        return ResponseEntity.ok(roomService.getRoomById(Long.valueOf(roomId)));
+    public ResponseEntity<Room> getRoomById(@PathVariable Long roomId) {
+        return ResponseEntity.ok(roomService.getRoomById(roomId));
     }
 
     @PostMapping("/create")
@@ -51,4 +51,9 @@ public class RoomController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @DeleteMapping("/delete/id/{roomId}")
+    public ResponseEntity<Void> deleteRoomById(@PathVariable Long roomId) {
+        roomService.deleteRoomById(roomId);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
 }

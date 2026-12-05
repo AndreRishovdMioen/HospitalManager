@@ -44,7 +44,7 @@ public class RoomService {
         return null;
     }
 
-    public void deleteRoom(Long id) {
+    public void deleteRoomById(Long id) {
         try{
             roomRepository.deleteById(id);
         } catch (InvalidParameterException e) {
