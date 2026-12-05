@@ -10,7 +10,11 @@ import java.util.List;
 
 @Service
 public class RoomService {
-    private RoomRepository roomRepository;
+    private final RoomRepository roomRepository;
+
+    public RoomService(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
+    }
 
     public Room getRoomById(Long id) {
         return roomRepository.getReferenceById(id);

@@ -12,6 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 @Entity
+@Table(name = "room")
 public class Room {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,7 +25,6 @@ public class Room {
     private Floor floor;
     @Enumerated(EnumType.STRING)
     private RoomType roomType;
-
 
     @Transient
     private List<Patient> patientList; // Can be null

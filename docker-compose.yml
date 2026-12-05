@@ -5,11 +5,30 @@ services:
     build:
       context: .
     restart: no
+    depends_on:
+      - hospital-db
     ports:
       - "127.0.0.1:8080:8080"
+    networks:
+      - sos-net
+
+  hospital-db:
+    container_name: "hospital-db"
+    image: postgres:17-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=sykehus
+      - POSTGRES_PASSWORD=sykehus
+      - POSTGRES_DB=hospital
+    volumes:
+      - hospital_data:/var/lib/posgresql/data
     networks:
       - sos-net
 
 networks:
   sos-net:
     driver: bridge
+
+volumes:
+  hospital_data:
