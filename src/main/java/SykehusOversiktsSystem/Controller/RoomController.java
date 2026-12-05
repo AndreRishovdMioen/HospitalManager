@@ -46,8 +46,9 @@ public class RoomController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Void> createNewRoom(@RequestParam RoomDTO newRoomDTO) {
+    public ResponseEntity<Void> createNewRoom(@RequestBody RoomDTO newRoomDTO) {
         roomService.createNewRoom(newRoomDTO);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
+
 }
