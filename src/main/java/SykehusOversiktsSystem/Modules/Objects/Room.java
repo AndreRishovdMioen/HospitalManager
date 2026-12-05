@@ -18,12 +18,18 @@ public class Room {
     @Column(name = "room_id")
     private Long id;
     private Long roomNumber;
-    private Long patientCapacity; // Default 0
+    private Long patientCapacity = 0L; // Default 0
 
+    @Transient
     private Floor floor;
+    @Enumerated(EnumType.STRING)
     private RoomType roomType;
 
+
+    @Transient
     private List<Patient> patientList; // Can be null
+
+    @Transient
     private List<Employee> employeeList; // Can be null
 
     /*

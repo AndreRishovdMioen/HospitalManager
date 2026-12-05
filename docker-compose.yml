@@ -1,0 +1,15 @@
+services:
+  sykehus_oversikts_system:
+    container_name: sykehus_oversikts_system
+    image: sos:0.0.1-SNAPSHOT
+    build:
+      context: .
+    restart: no
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - sos-net
+
+networks:
+  sos-net:
+    driver: bridge
