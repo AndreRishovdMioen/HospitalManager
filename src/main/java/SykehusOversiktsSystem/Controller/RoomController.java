@@ -3,6 +3,7 @@ package SykehusOversiktsSystem.Controller;
 import SykehusOversiktsSystem.Modules.DTO.RoomDTO;
 import SykehusOversiktsSystem.Modules.Objects.Room;
 import SykehusOversiktsSystem.Service.RoomService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,9 +47,10 @@ public class RoomController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Void> createNewRoom(@RequestBody RoomDTO newRoomDTO) {
-        roomService.createNewRoom(newRoomDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+    public ResponseEntity<Room> createNewRoom(@Valid @RequestBody RoomDTO newRoomDTO) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(roomService.createNewRoom(newRoomDTO));
     }
 
     @DeleteMapping("/delete/id/{roomId}")

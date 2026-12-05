@@ -1,23 +1,24 @@
 package SykehusOversiktsSystem.Service;
 
+import SykehusOversiktsSystem.Exceptions.CreateRoomFailedException;
+import SykehusOversiktsSystem.Exceptions.RoomNotFoundException;
 import SykehusOversiktsSystem.Modules.DTO.RoomDTO;
 import SykehusOversiktsSystem.Modules.Objects.Room;
 import SykehusOversiktsSystem.Repository.RoomRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.security.InvalidParameterException;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class RoomService {
     private final RoomRepository roomRepository;
 
-    public RoomService(RoomRepository roomRepository) {
-        this.roomRepository = roomRepository;
-    }
-
     public Room getRoomById(Long id) {
-        return roomRepository.getReferenceById(id);
+        return roomRepository.findById(id).orElseThrow(() -> new RoomNotFoundException(id));
     }
 
     public List<Room> getAllRooms() {
@@ -32,12 +33,18 @@ public class RoomService {
         return null;
     }
 
-    public void createNewRoom(RoomDTO roomDTO) {
+    public Room createNewRoom(RoomDTO roomDTO) {
         Room newRoom = Room.builder()
-                .roomNumber(Long.valueOf(roomDTO.id()))
-                .patientCapacity(Long.valueOf(roomDTO.patientCapacity()))
+                .roomNumber(roomDTO.roomNumber())
+                .patientCapacity(roomDTO.patientCapacity())
                 .build();
-        roomRepository.save(newRoom);
+
+        try {
+            roomRepository.saveAndFlush(newRoom);
+            return newRoom;
+        } catch (DataIntegrityViolationException e) {
+            throw new CreateRoomFailedException();
+        }
     }
 
     public Room updateRoom(RoomDTO roomDTO) {
@@ -55,9 +62,9 @@ public class RoomService {
     // ################# TOOLS ##################
     private RoomDTO convertRoomToDTO(Room room) {
         return new RoomDTO(
-                String.valueOf(room.getId()),
-                String.valueOf(room.getRoomNumber()),
-                String.valueOf(room.getPatientCapacity())
+                room.getId(),
+                room.getRoomNumber(),
+                room.getPatientCapacity()
         );
     }
 
