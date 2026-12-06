@@ -17,7 +17,7 @@ public class Building {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "building_id")
-    private Long id;
+    private Long buildingId;
     private String name;
 
     @Builder.Default

@@ -17,7 +17,7 @@ public class Room {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "room_id")
-    private Long id;
+    private Long roomId;
     private Long roomNumber;
     private Long patientCapacity = 0L; // Default 0
 
@@ -35,8 +35,8 @@ public class Room {
     private List<Employee> employeeList; // Can be null
 
     /*
-    public Room(Long id, Long roomNumber, Long patientCapacity, Floor floor, RoomType roomType, List<Patient> patientList, List<Employee> employeeList) {
-        this.id = id;
+    public Room(Long roomId, Long roomNumber, Long patientCapacity, Floor floor, RoomType roomType, List<Patient> patientList, List<Employee> employeeList) {
+        this.roomId = roomId;
         this.roomNumber = roomNumber;
         this.patientCapacity = patientCapacity;
         this.floor = floor;

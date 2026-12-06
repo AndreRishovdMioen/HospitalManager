@@ -3,8 +3,8 @@ package SykehusOversiktsSystem.Modules.DTO.ResponseDTO;
 import java.util.List;
 
 public record BuildingResponseDTO(
-        Long id,
-        String name,
+        Long buildingId,
+        String buildingName,
         List<FloorResponseDTO> floorList
 ) {
 }

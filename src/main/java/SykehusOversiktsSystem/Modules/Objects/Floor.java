@@ -17,7 +17,7 @@ public class Floor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "floor_id")
-    private Long id;
+    private Long floorId;
     private Long floorNumber;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public record FloorDTO(
-        Long id,
+        Long floorId,
 
         @NotNull(message = "Floor number is required")
         Long floorNumber,

@@ -32,7 +32,7 @@ public class RoomController {
         return ResponseEntity.ok(roomService.getAllRoomsResponseDto());
     }
 
-    @GetMapping("/id/{roomId}")
+    @GetMapping("/roomId/{roomId}")
     public ResponseEntity<RoomResponseDTO> getRoomById(@PathVariable Long roomId) {
         return ResponseEntity.ok(roomService.getRoomResponseDtoById(roomId));
     }
@@ -44,7 +44,7 @@ public class RoomController {
                 .body(roomService.createNewRoom(newRoomDTO));
     }
 
-    @DeleteMapping("/delete/id/{roomId}")
+    @DeleteMapping("/delete/roomId/{roomId}")
     public ResponseEntity<Void> deleteRoomById(@PathVariable Long roomId) {
         roomService.deleteRoomById(roomId);
         return ResponseEntity.status(HttpStatus.OK).build();

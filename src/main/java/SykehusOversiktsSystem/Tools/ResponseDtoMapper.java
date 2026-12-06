@@ -19,7 +19,7 @@ public class ResponseDtoMapper {
             floorResponseDTOList.add(convertFloorToResponseDTO(floor));
         }
         return new BuildingResponseDTO(
-                building.getId(),
+                building.getBuildingId(),
                 building.getName(),
                 floorResponseDTOList
         );
@@ -31,21 +31,19 @@ public class ResponseDtoMapper {
             roomResponseDTOList.add(convertRoomToResponseDTO(room));
         }
         return new FloorResponseDTO(
-                floor.getId(),
+                floor.getFloorId(),
                 floor.getFloorNumber(),
-                floor.getBuilding().getId(),
-                floor.getBuilding().getName(),
+                floor.getBuilding().getBuildingId(),
                 roomResponseDTOList
         );
     }
 
     public RoomResponseDTO convertRoomToResponseDTO(Room room) {
         return new RoomResponseDTO(
-                room.getId(),
+                room.getRoomId(),
                 room.getRoomNumber(),
                 room.getPatientCapacity(),
-                room.getFloor().getId(),
-                room.getFloor().getFloorNumber(),
+                room.getFloor().getFloorId(),
                 room.getRoomType()
         );
     }

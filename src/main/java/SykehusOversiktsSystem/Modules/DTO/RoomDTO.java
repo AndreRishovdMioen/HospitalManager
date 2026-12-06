@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record RoomDTO(
-        Long id,
+        Long roomId,
 
         @NotNull(message = "Room number is required")
         @Positive(message = "Room number must be positive")
@@ -17,7 +17,7 @@ public record RoomDTO(
         @NotNull(message = "Room type is required and must match a predefined room")
         RoomType roomType,
 
-        @NotNull(message = "Room must have floor id")
+        @NotNull(message = "Room must have floor roomId")
         Long floorId
 ) {
 }

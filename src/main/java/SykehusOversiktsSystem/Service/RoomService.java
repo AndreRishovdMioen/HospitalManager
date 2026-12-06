@@ -85,7 +85,7 @@ public class RoomService {
     private Room convertDTOtoRoom(RoomDTO roomDTO) {
         try {
             Room room = Room.builder()
-                    .id(Long.valueOf(roomDTO.id()))
+                    .roomId(Long.valueOf(roomDTO.roomId()))
                     .roomNumber(Long.valueOf(roomDTO.roomNumber()))
                     .patientCapacity(Long.valueOf(roomDTO.patientCapacity()))
                     .build();

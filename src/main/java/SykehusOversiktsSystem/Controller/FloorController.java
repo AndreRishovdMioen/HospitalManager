@@ -27,7 +27,7 @@ public class FloorController {
         return ResponseEntity.ok(floorService.getAllFloorsResponseDto());
     }
 
-    @GetMapping("/id/{floorId}")
+    @GetMapping("/roomId/{floorId}")
     public ResponseEntity<FloorResponseDTO> getFloorById(@PathVariable Long floorId) {
         return ResponseEntity.ok(floorService.getFloorResponseDtoById(floorId));
     }
@@ -39,7 +39,7 @@ public class FloorController {
                 .body(floorService.createNewFloor(newFloorDTO));
     }
 
-    @DeleteMapping("/delete/id/{floorId}")
+    @DeleteMapping("/delete/roomId/{floorId}")
     public ResponseEntity<Void> deleteFloorById(@PathVariable Long floorId) {
         floorService.deleteFloorById(floorId);
         return ResponseEntity.status(HttpStatus.OK).build();
