@@ -33,17 +33,4 @@ public class Room {
 
     @Transient
     private List<Employee> employeeList; // Can be null
-
-    /*
-    public Room(Long roomId, Long roomNumber, Long patientCapacity, Floor floor, RoomType roomType, List<Patient> patientList, List<Employee> employeeList) {
-        this.roomId = roomId;
-        this.roomNumber = roomNumber;
-        this.patientCapacity = patientCapacity;
-        this.floor = floor;
-        this.roomType = roomType;
-        this.patientList = patientList;
-        this.employeeList = employeeList;
-    }
-
-     */
 }
