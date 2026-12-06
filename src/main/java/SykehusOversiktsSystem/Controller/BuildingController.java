@@ -27,7 +27,7 @@ public class BuildingController {
         return ResponseEntity.ok(buildingService.getAllBuildingsResponseDTO());
     }
 
-    @GetMapping("/roomId/{buildingId}")
+    @GetMapping("/buildingId/{buildingId}")
     public ResponseEntity<BuildingResponseDTO> getBuildingById(@PathVariable Long buildingId) {
         return ResponseEntity.ok(buildingService.getBuildingResponseDTOById(buildingId));
     }
@@ -39,7 +39,7 @@ public class BuildingController {
                 .body(buildingService.createNewBuilding(newBuildingDTO));
     }
 
-    @DeleteMapping("/delete/roomId/{buildingId}")
+    @DeleteMapping("/delete/buildingId/{buildingId}")
     public ResponseEntity<Void> deleteBuildingById(@PathVariable Long buildingId) {
         buildingService.deleteBuildingById(buildingId);
         return ResponseEntity.status(HttpStatus.OK).build();

@@ -21,6 +21,6 @@ public class Building {
     private String name;
 
     @Builder.Default
-    @OneToMany(mappedBy = "building")
+    @OneToMany(mappedBy = "building", cascade = CascadeType.REMOVE)
     private List<Floor> floorList = new ArrayList<>();
 }

@@ -29,6 +29,6 @@ public class Floor {
     @Transient
     private List<Employee> floorEmployeeList = new ArrayList<>();
 
-    @OneToMany(mappedBy = "floor")
+    @OneToMany(mappedBy = "floor", cascade = CascadeType.REMOVE)
     private List<Room> roomList = new ArrayList<>();
 }

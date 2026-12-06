@@ -6,7 +6,6 @@ public record RoomResponseDTO(
         Long roomId,
         Long roomNumber,
         Long patientCapacity,
-        Long floorId,
         RoomType roomType
 ) {
 }

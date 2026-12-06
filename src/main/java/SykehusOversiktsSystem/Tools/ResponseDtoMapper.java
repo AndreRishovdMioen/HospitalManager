@@ -33,7 +33,6 @@ public class ResponseDtoMapper {
         return new FloorResponseDTO(
                 floor.getFloorId(),
                 floor.getFloorNumber(),
-                floor.getBuilding().getBuildingId(),
                 roomResponseDTOList
         );
     }
@@ -43,7 +42,6 @@ public class ResponseDtoMapper {
                 room.getRoomId(),
                 room.getRoomNumber(),
                 room.getPatientCapacity(),
-                room.getFloor().getFloorId(),
                 room.getRoomType()
         );
     }
