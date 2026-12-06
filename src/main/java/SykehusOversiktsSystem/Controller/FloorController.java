@@ -2,7 +2,6 @@ package SykehusOversiktsSystem.Controller;
 
 import SykehusOversiktsSystem.Modules.DTO.FloorDTO;
 import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.FloorResponseDTO;
-import SykehusOversiktsSystem.Modules.Objects.Floor;
 import SykehusOversiktsSystem.Service.FloorService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +36,11 @@ public class FloorController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(floorService.createNewFloor(newFloorDTO));
+    }
+
+    @PutMapping("/update/floorId/{floorId}")
+    public ResponseEntity<FloorResponseDTO> updateFloorById(@PathVariable Long floorId, @Valid @RequestBody FloorDTO updatedFloorDTO) {
+        return ResponseEntity.ok(floorService.updateFloorById(floorId, updatedFloorDTO));
     }
 
     @DeleteMapping("/delete/floorId/{floorId}")

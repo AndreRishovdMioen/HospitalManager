@@ -39,6 +39,11 @@ public class BuildingController {
                 .body(buildingService.createNewBuilding(newBuildingDTO));
     }
 
+    @PutMapping("/update/buildingId/{buildingId}")
+    public ResponseEntity<BuildingResponseDTO> updateBuildingById(@PathVariable Long buildingId, @Valid @RequestBody BuildingDTO updatedBuildingDTO) {
+        return ResponseEntity.ok(buildingService.updateBuildingById(buildingId, updatedBuildingDTO));
+    }
+
     @DeleteMapping("/delete/buildingId/{buildingId}")
     public ResponseEntity<Void> deleteBuildingById(@PathVariable Long buildingId) {
         buildingService.deleteBuildingById(buildingId);

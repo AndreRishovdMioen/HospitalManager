@@ -1,9 +1,13 @@
 package SykehusOversiktsSystem.Service;
 
+import SykehusOversiktsSystem.Exceptions.BuildingNotFoundException;
 import SykehusOversiktsSystem.Exceptions.FloorCreationFailedException;
 import SykehusOversiktsSystem.Exceptions.FloorNotFoundException;
+import SykehusOversiktsSystem.Modules.DTO.BuildingDTO;
 import SykehusOversiktsSystem.Modules.DTO.FloorDTO;
+import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.BuildingResponseDTO;
 import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.FloorResponseDTO;
+import SykehusOversiktsSystem.Modules.Objects.Building;
 import SykehusOversiktsSystem.Modules.Objects.Floor;
 import SykehusOversiktsSystem.Repository.FloorRepository;
 import SykehusOversiktsSystem.Tools.ResponseDtoMapper;
@@ -55,6 +59,17 @@ public class FloorService {
         } catch (DataIntegrityViolationException e) {
             throw new FloorCreationFailedException();
         }
+    }
+
+    public FloorResponseDTO updateFloorById(Long updateFloorId, FloorDTO updatedFloorDTO) {
+        Floor oldFloor = getFloorById(updateFloorId);
+        Floor floor = Floor.builder()
+                .floorId(updateFloorId)
+                .floorNumber(updatedFloorDTO.floorNumber())
+                .building(buildingService.getBuildingById(updatedFloorDTO.buildingId()))
+                .roomList(oldFloor.getRoomList())
+                .build();
+        return responseDtoMapper.convertFloorToResponseDTO(floorRepository.saveAndFlush(floor));
     }
 
     public void deleteFloorById(Long floorId) {

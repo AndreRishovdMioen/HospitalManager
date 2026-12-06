@@ -2,8 +2,11 @@ package SykehusOversiktsSystem.Service;
 
 import SykehusOversiktsSystem.Exceptions.RoomCreationFailedException;
 import SykehusOversiktsSystem.Exceptions.RoomNotFoundException;
+import SykehusOversiktsSystem.Modules.DTO.FloorDTO;
+import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.FloorResponseDTO;
 import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.RoomResponseDTO;
 import SykehusOversiktsSystem.Modules.DTO.RoomDTO;
+import SykehusOversiktsSystem.Modules.Objects.Floor;
 import SykehusOversiktsSystem.Modules.Objects.Room;
 import SykehusOversiktsSystem.Repository.RoomRepository;
 import SykehusOversiktsSystem.Tools.ResponseDtoMapper;
@@ -58,8 +61,19 @@ public class RoomService {
         }
     }
 
-    public Room updateRoom(RoomDTO roomDTO) {
-        return null;
+    public RoomResponseDTO updateRoomById(Long updateRoomId, RoomDTO updatedRoomDTO) {
+        if(roomRepository.findById(updateRoomId).isPresent()) {
+            Room room = Room.builder()
+                    .roomId(updateRoomId)
+                    .roomNumber(updatedRoomDTO.roomNumber())
+                    .patientCapacity(updatedRoomDTO.patientCapacity())
+                    .roomType(updatedRoomDTO.roomType())
+                    .floor(floorService.getFloorById(updatedRoomDTO.floorId()))
+                    .build();
+            return responseDtoMapper.convertRoomToResponseDTO(roomRepository.saveAndFlush(room));
+        } else {
+            throw new RoomNotFoundException(updateRoomId);
+        }
     }
 
     public void deleteRoomById(Long id) {
@@ -69,32 +83,4 @@ public class RoomService {
             throw new RoomNotFoundException(id);
         }
     }
-
-
-    // ################# TOOLS ##################
-
-    /*
-    private RoomDTO convertRoomToDTO(Room room) {
-        return new RoomDTO(
-                room.getId(),
-                room.getRoomNumber(),
-                room.getPatientCapacity()
-        );
-    }
-
-    private Room convertDTOtoRoom(RoomDTO roomDTO) {
-        try {
-            Room room = Room.builder()
-                    .roomId(Long.valueOf(roomDTO.roomId()))
-                    .roomNumber(Long.valueOf(roomDTO.roomNumber()))
-                    .patientCapacity(Long.valueOf(roomDTO.patientCapacity()))
-                    .build();
-            return room;
-        } catch(IllegalArgumentException e) {
-            System.out.println(e);
-            return null;
-        }
-    }
-
-     */
 }

@@ -7,6 +7,7 @@ import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.BuildingResponseDTO;
 import SykehusOversiktsSystem.Modules.Objects.Building;
 import SykehusOversiktsSystem.Repository.BuildingRepository;
 import SykehusOversiktsSystem.Tools.ResponseDtoMapper;
+import lombok.Builder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -55,6 +56,18 @@ public class BuildingService {
         }
     }
 
+    public BuildingResponseDTO updateBuildingById(Long updateBuildingId, BuildingDTO updatedBuildingDTO) {
+        if(buildingRepository.findById(updateBuildingId).isPresent()) {
+            Building building = Building.builder()
+                    .buildingId(updateBuildingId)
+                    .name(updatedBuildingDTO.name())
+                    .build();
+            return responseDtoMapper.convertBuildingToResponseDTO(buildingRepository.saveAndFlush(building));
+        } else {
+            throw new BuildingNotFoundException(updateBuildingId);
+        }
+    }
+
     public void deleteBuildingById(Long buildingId) {
         try{
             buildingRepository.deleteById(buildingId);
@@ -62,7 +75,4 @@ public class BuildingService {
             throw new BuildingNotFoundException(buildingId);
         }
     }
-
-    // ################# TOOLS ##################
-
 }
