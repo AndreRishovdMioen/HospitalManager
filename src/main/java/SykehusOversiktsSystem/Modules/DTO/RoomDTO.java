@@ -12,7 +12,6 @@ public record RoomDTO(
         Long roomNumber,
 
         @NotNull(message = "Patient capacity is required")
-        @Positive(message = "Patient capacity must be positive")
         Long patientCapacity,
 
         @NotNull(message = "Room type is required and must match a predefined room")
