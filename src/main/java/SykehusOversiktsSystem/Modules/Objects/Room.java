@@ -21,8 +21,10 @@ public class Room {
     private Long roomNumber;
     private Long patientCapacity = 0L; // Default 0
 
-    @Transient
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "floor_id", nullable = false)
     private Floor floor;
+
     @Enumerated(EnumType.STRING)
     private RoomType roomType;
 

@@ -1,4 +1,17 @@
 package SykehusOversiktsSystem.Modules.DTO;
 
-public record FloorDTO() {
+import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
+
+public record FloorDTO(
+        Long id,
+
+        @NotNull(message = "Floor number is required")
+        Long floorNumber,
+        @NotNull(message = "Building ID is required")
+        Long buildingId,
+        Long floorManagerEmployeeId,
+        List<Long> roomIdList
+) {
 }

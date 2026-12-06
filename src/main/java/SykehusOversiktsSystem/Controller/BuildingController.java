@@ -1,7 +1,7 @@
 package SykehusOversiktsSystem.Controller;
 
 import SykehusOversiktsSystem.Modules.DTO.BuildingDTO;
-import SykehusOversiktsSystem.Modules.Objects.Building;
+import SykehusOversiktsSystem.Modules.DTO.ResponseDTO.BuildingResponseDTO;
 import SykehusOversiktsSystem.Service.BuildingService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,17 +23,17 @@ public class BuildingController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<Building>> getAllBuildings() {
-        return ResponseEntity.ok(buildingService.getAllBuildings());
+    public ResponseEntity<List<BuildingResponseDTO>> getAllBuildings() {
+        return ResponseEntity.ok(buildingService.getAllBuildingsResponseDTO());
     }
 
     @GetMapping("/id/{buildingId}")
-    public ResponseEntity<Building> getBuildingById(@PathVariable Long buildingId) {
-        return ResponseEntity.ok(buildingService.getBuildingById(buildingId));
+    public ResponseEntity<BuildingResponseDTO> getBuildingById(@PathVariable Long buildingId) {
+        return ResponseEntity.ok(buildingService.getBuildingResponseDTOById(buildingId));
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Building> createNewBuilding(@Valid @RequestBody BuildingDTO newBuildingDTO) {
+    public ResponseEntity<BuildingResponseDTO> createNewBuilding(@Valid @RequestBody BuildingDTO newBuildingDTO) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(buildingService.createNewBuilding(newBuildingDTO));

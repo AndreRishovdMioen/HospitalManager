@@ -20,7 +20,7 @@ public class Building {
     private Long id;
     private String name;
 
-    @Transient
+    @Builder.Default
     @OneToMany(mappedBy = "building")
     private List<Floor> floorList = new ArrayList<>();
 }

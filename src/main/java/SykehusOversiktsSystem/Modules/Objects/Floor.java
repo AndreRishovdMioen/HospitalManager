@@ -1,22 +1,34 @@
 package SykehusOversiktsSystem.Modules.Objects;
 
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Entity
+@Table(name = "floor")
 public class Floor {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "floor_id")
     private Long id;
     private Long floorNumber;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "building_id", nullable = false)
     private Building building;
-    private Employee floorManager;
-    private List<Employee> floorEmployeeList;
-    private List<Room> roomList;
 
-    public Floor(Long id, Long floorNumber, Building building, Employee floorManager, List<Employee> floorEmployeeList, List<Room> roomList) {
-        this.id = id;
-        this.floorNumber = floorNumber;
-        this.building = building;
-        this.floorManager = floorManager;
-        this.floorEmployeeList = floorEmployeeList;
-        this.roomList = roomList;
-    }
+    @Transient
+    private Employee floorManager;
+    @Transient
+    private List<Employee> floorEmployeeList = new ArrayList<>();
+
+    @OneToMany(mappedBy = "floor")
+    private List<Room> roomList = new ArrayList<>();
 }
